@@ -13,7 +13,7 @@ dependencies:
   path_provider: ^2.1.2
   dio: ^5.4.0
   video_player: ^2.8.2
-  share_plus: ^7.2.2
+  share_plus: ^10.1.4
   webview_flutter: ^4.4.4
   http: ^1.2.0
   intl: ^0.19.0
@@ -22,6 +22,14 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
 
 flutter:
   uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#6D28D9"
+  adaptive_icon_foreground: "assets/icon_fg.png"

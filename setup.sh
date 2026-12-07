@@ -14,6 +14,7 @@ sed -i 's#android:label="[^"]*"#android:label="VIDORA"#' "$M"
 grep -q usesCleartextTraffic "$M" || sed -i 's#<application#<application android:usesCleartextTraffic="true"#' "$M"
 
 flutter pub get
+dart run flutter_launcher_icons || echo "Icon step skipped"
 flutter build apk --release
 echo
 echo "APK ready: build/app/outputs/flutter-apk/app-release.apk"
