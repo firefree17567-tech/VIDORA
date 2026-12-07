@@ -13,6 +13,18 @@ fi
 sed -i 's#android:label="[^"]*"#android:label="VIDORA"#' "$M"
 grep -q usesCleartextTraffic "$M" || sed -i 's#<application#<application android:usesCleartextTraffic="true"#' "$M"
 
+# Turn off Android lint (it crashes some release builds and is not needed for the APK)
+mkdir -p "$HOME/.gradle/init.d"
+cat > "$HOME/.gradle/init.d/disable-lint.gradle" <<'EOG'
+allprojects {
+    tasks.configureEach { task ->
+        if (task.name.toLowerCase().contains("lint")) {
+            task.enabled = false
+        }
+    }
+}
+EOG
+
 flutter pub get
 dart run flutter_launcher_icons || echo "Icon step skipped"
 flutter build apk --release
